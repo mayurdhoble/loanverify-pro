@@ -1,0 +1,632 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Documentation - Loan Verification System</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: #000000;
+            min-height: 100vh;
+            position: relative;
+            overflow-x: hidden;
+        }
+
+        .stars {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 0;
+            background: radial-gradient(ellipse at bottom, #0d1d31 0%, #0c0d13 100%);
+        }
+
+        .star {
+            position: absolute;
+            background: white;
+            border-radius: 50%;
+            animation: twinkle 3s infinite;
+        }
+
+        @keyframes twinkle {
+            0%, 100% { opacity: 0.3; transform: scale(1); }
+            50% { opacity: 1; transform: scale(1.2); }
+        }
+
+        .navbar {
+            background: rgba(10, 10, 15, 0.95);
+            backdrop-filter: blur(10px);
+            padding: 1rem 2rem;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 4px 20px rgba(102, 126, 234, 0.2);
+            border-bottom: 1px solid rgba(102, 126, 234, 0.1);
+            animation: slideDown 0.5s ease-out;
+        }
+
+        @keyframes slideDown {
+            from { transform: translateY(-100%); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+
+        .nav-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: bold;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            animation: glow 2s ease-in-out infinite;
+        }
+
+        @keyframes glow {
+            0%, 100% { filter: drop-shadow(0 0 8px rgba(102, 126, 234, 0.6)); }
+            50% { filter: drop-shadow(0 0 15px rgba(118, 75, 162, 0.9)); }
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: #e0e0e0;
+            text-decoration: none;
+            font-size: 0.95rem;
+            position: relative;
+            padding: 0.5rem 0;
+            transition: color 0.3s ease;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: linear-gradient(90deg, #667eea, #764ba2);
+            transition: width 0.3s ease;
+        }
+
+        .nav-links a:hover {
+            color: #667eea;
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        .logout-btn {
+            padding: 0.5rem 1.5rem;
+            background: linear-gradient(135deg, #dc3545 0%, #c82333 100%);
+            color: white;
+            border-radius: 8px;
+            border: none;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .logout-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(220, 53, 69, 0.4);
+        }
+
+        .hamburger {
+            display: none;
+            flex-direction: column;
+            cursor: pointer;
+            gap: 5px;
+        }
+
+        .hamburger span {
+            width: 25px;
+            height: 3px;
+            background: #e0e0e0;
+            border-radius: 3px;
+            transition: all 0.3s ease;
+        }
+
+        .main-content {
+            position: relative;
+            z-index: 1;
+            padding: 3rem 1rem;
+            min-height: calc(100vh - 200px);
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: rgba(20, 20, 30, 0.95);
+            padding: 3rem;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5), 0 0 30px rgba(102, 126, 234, 0.1);
+            animation: fadeInUp 0.6s ease-out;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(102, 126, 234, 0.2);
+            line-height: 1.8;
+        }
+
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        h1 {
+            color: #e0e0e0;
+            margin-bottom: 2rem;
+            font-size: 2.5rem;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            border-bottom: 3px solid rgba(102, 126, 234, 0.3);
+            padding-bottom: 1rem;
+        }
+
+        h2 {
+            color: #667eea;
+            margin-top: 2.5rem;
+            margin-bottom: 1rem;
+            font-size: 1.8rem;
+        }
+
+        h3 {
+            color: #b0b0b0;
+            margin-top: 1.5rem;
+            margin-bottom: 0.8rem;
+            font-size: 1.3rem;
+        }
+
+        h4 {
+            color: #999;
+            margin-top: 1.2rem;
+            margin-bottom: 0.6rem;
+            font-size: 1.1rem;
+        }
+
+        p {
+            color: #d0d0d0;
+            margin-bottom: 1rem;
+        }
+
+        ul, ol {
+            color: #d0d0d0;
+            margin: 1rem 0;
+            padding-left: 2rem;
+        }
+
+        li {
+            margin: 0.5rem 0;
+        }
+
+        code {
+            background: rgba(102, 126, 234, 0.2);
+            padding: 0.2rem 0.6rem;
+            border-radius: 5px;
+            font-family: 'Courier New', monospace;
+            color: #ffd93d;
+            font-size: 0.9rem;
+        }
+
+        pre {
+            background: rgba(30, 30, 45, 0.9);
+            padding: 1.5rem;
+            border-radius: 10px;
+            overflow-x: auto;
+            border-left: 4px solid #667eea;
+            margin: 1.5rem 0;
+        }
+
+        pre code {
+            background: none;
+            padding: 0;
+            color: #51cf66;
+        }
+
+        .section {
+            margin: 2rem 0;
+            padding: 2rem;
+            background: rgba(30, 30, 45, 0.6);
+            border-radius: 15px;
+            border: 1px solid rgba(102, 126, 234, 0.2);
+            transition: all 0.3s ease;
+        }
+
+        .section:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 30px rgba(102, 126, 234, 0.2);
+            border-color: rgba(102, 126, 234, 0.4);
+        }
+
+        .note {
+            background: rgba(255, 193, 7, 0.15);
+            padding: 1.5rem;
+            border-radius: 10px;
+            border-left: 4px solid #ffc107;
+            margin: 1.5rem 0;
+        }
+
+        .note strong {
+            color: #ffd93d;
+        }
+
+        .important {
+            background: rgba(220, 53, 69, 0.15);
+            padding: 1.5rem;
+            border-radius: 10px;
+            border-left: 4px solid #dc3545;
+            margin: 1.5rem 0;
+        }
+
+        .important strong {
+            color: #ff6b6b;
+        }
+
+        .footer {
+            background: rgba(10, 10, 15, 0.95);
+            backdrop-filter: blur(10px);
+            padding: 2rem;
+            text-align: center;
+            color: rgba(224, 224, 224, 0.8);
+            position: relative;
+            z-index: 1;
+            animation: fadeIn 1s ease-out;
+            border-top: 1px solid rgba(102, 126, 234, 0.1);
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .footer-links {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            margin-bottom: 1rem;
+            flex-wrap: wrap;
+        }
+
+        .footer-links a {
+            color: rgba(224, 224, 224, 0.8);
+            text-decoration: none;
+            transition: all 0.3s ease;
+            font-size: 0.9rem;
+        }
+
+        .footer-links a:hover {
+            color: #667eea;
+            transform: translateY(-2px);
+        }
+
+        .copyright {
+            font-size: 0.85rem;
+            opacity: 0.6;
+            margin-top: 1rem;
+        }
+
+        @media (max-width: 768px) {
+            .nav-links {
+                position: fixed;
+                top: 70px;
+                left: -100%;
+                flex-direction: column;
+                background: rgba(10, 10, 15, 0.98);
+                width: 100%;
+                padding: 2rem;
+                gap: 1rem;
+                transition: left 0.3s ease;
+                border-top: 1px solid rgba(102, 126, 234, 0.1);
+            }
+
+            .nav-links.active {
+                left: 0;
+            }
+
+            .hamburger {
+                display: flex;
+            }
+
+            .hamburger.active span:nth-child(1) {
+                transform: rotate(45deg) translate(8px, 8px);
+            }
+
+            .hamburger.active span:nth-child(2) {
+                opacity: 0;
+            }
+
+            .hamburger.active span:nth-child(3) {
+                transform: rotate(-45deg) translate(7px, -7px);
+            }
+
+            .container {
+                padding: 2rem;
+            }
+
+            h1 {
+                font-size: 2rem;
+            }
+
+            h2 {
+                font-size: 1.5rem;
+            }
+
+            .footer-links {
+                flex-direction: column;
+                gap: 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="stars" id="stars"></div>
+
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="logo">🏦 LoanVerify</div>
+            <div class="hamburger" id="hamburger">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+            <ul class="nav-links" id="navLinks">
+                <li><a href="{{ url_for('upload') }}">Upload</a></li>
+                <li><a href="{{ url_for('profiles') }}">Profiles</a></li>
+                <li><a href="{{ url_for('search') }}">Search & Verify</a></li>
+                <li><a href="{{ url_for('history') }}">History</a></li>
+                <li><a href="{{ url_for('documentation') }}">Docs</a></li>
+                <li><a href="{{ url_for('help_page') }}">Help</a></li>
+                <li><a href="{{ url_for('about') }}">About</a></li>
+                <li><a href="{{ url_for('logout') }}" class="logout-btn">Logout</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <div class="main-content">
+        <div class="container">
+            <h1>📚 System Documentation</h1>
+            
+            <div class="section">
+                <h2>🎯 Overview</h2>
+                <p>
+                    The Loan Verification System is an automated platform that verifies loan application documents 
+                    against web profiles using AI-powered agents. The system extracts data from multiple PDF documents, 
+                    scrapes information from web profiles, and compares them to determine verification status.
+                </p>
+            </div>
+            
+            <div class="section">
+                <h2>🗂️ System Architecture</h2>
+                <h3>Three-Agent Workflow:</h3>
+                <ul>
+                    <li><strong>Agent 1 - Document Scanner:</strong> Extracts data from 3 PDF documents (DFR, Purchase Agreement, Title) using OCR and LLM</li>
+                    <li><strong>Agent 2 - Web Scraper:</strong> Extracts data from the provided web profile URL using HTML parsing and LLM</li>
+                    <li><strong>Agent 3 - Verifier:</strong> Compares both datasets and calculates similarity scores</li>
+                </ul>
+            </div>
+            
+            <div class="section">
+                <h2>📋 Extracted Fields</h2>
+                <p>The system extracts and compares these 5 key fields:</p>
+                <ul>
+                    <li><code>applicant_name</code> - Full name of the loan applicant</li>
+                    <li><code>vin</code> - Vehicle Identification Number (17 characters)</li>
+                    <li><code>loan_amount</code> - Total loan amount</li>
+                    <li><code>routing_no</code> - Bank routing number (9 digits)</li>
+                    <li><code>account_no</code> - Bank account number</li>
+                </ul>
+            </div>
+            
+            <div class="section">
+                <h2>📄 Workflow Process</h2>
+                <h3>Step 1: Upload Documents</h3>
+                <ol>
+                    <li>Navigate to <strong>Upload</strong> page</li>
+                    <li>Upload 3 PDF documents:
+                        <ul>
+                            <li>DFR (Dealer Financing Request)</li>
+                            <li>Purchase Agreement</li>
+                            <li>Title Document</li>
+                        </ul>
+                    </li>
+                    <li>Enter the profile URL</li>
+                    <li>System assigns a unique <code>member_id</code></li>
+                </ol>
+                
+                <h3>Step 2: View Profiles</h3>
+                <ul>
+                    <li>All uploaded members are listed with their <code>member_id</code></li>
+                    <li>Each member shows document status and profile URL</li>
+                </ul>
+                
+                <h3>Step 3: Search & Verify</h3>
+                <ol>
+                    <li>Enter <code>member_id</code> in search box</li>
+                    <li>System displays member details</li>
+                    <li>Click "Start Verification" button</li>
+                    <li>Agents 1, 2, and 3 execute in sequence</li>
+                    <li>Results are stored in database</li>
+                </ol>
+                
+                <h3>Step 4: View History</h3>
+                <ul>
+                    <li>All verification records are displayed</li>
+                    <li>View matched/mismatched fields</li>
+                    <li>Export results to CSV</li>
+                </ul>
+            </div>
+            
+            <div class="section">
+                <h2>📊 Database Schema</h2>
+                <h3>Tables:</h3>
+                
+                <h4>1. users</h4>
+                <p>Stores user authentication information</p>
+                <pre><code>id, username, email, password_hash, full_name, created_at</code></pre>
+                
+                <h4>2. members</h4>
+                <p>Stores member records with documents and profile URL</p>
+                <pre><code>id, member_id, doc_dfr, doc_pa, doc_title, profile_url, uploaded_by, created_at</code></pre>
+                
+                <h4>3. document_extractions</h4>
+                <p>Data extracted from documents by Agent 1</p>
+                <pre><code>id, member_id, applicant_name, vin, loan_amount, routing_no, account_no, extraction_date</code></pre>
+                
+                <h4>4. web_extractions</h4>
+                <p>Data extracted from web profiles by Agent 2</p>
+                <pre><code>id, member_id, profile_url, applicant_name, vin, loan_amount, routing_no, account_no, extraction_date</code></pre>
+                
+                <h4>5. verifications</h4>
+                <p>Verification results by Agent 3</p>
+                <pre><code>id, member_id, user_id, similarity_score, status, matched_fields, mismatched_fields, 
+doc_extraction_id, web_extraction_id, verification_date</code></pre>
+            </div>
+            
+            <div class="section">
+                <h2>📢 Similarity Scoring</h2>
+                <h3>Field Comparison:</h3>
+                <ul>
+                    <li><strong>Exact Match:</strong> VIN, routing number, account number (100% or 0%)</li>
+                    <li><strong>Fuzzy Match:</strong> Applicant name (token-based similarity)</li>
+                    <li><strong>Threshold:</strong> Fields with ≥80% similarity are considered "matched"</li>
+                </ul>
+                
+                <h3>Overall Score:</h3>
+                <p>Average of all field similarity scores</p>
+                <ul>
+                    <li><strong>≥80% = Verified</strong></li>
+                    <li><strong>&lt;80% = Not Verified</strong></li>
+                </ul>
+            </div>
+            
+            <div class="note">
+                <strong>💡 Note:</strong> The system uses Google Gemini AI for intelligent field extraction from unstructured documents and web pages.
+            </div>
+            
+            <div class="section">
+                <h2>🗄️ Database Access</h2>
+                <h3>SQL Examples:</h3>
+                <pre><code># Connect to database
+sqlite3 data/loan_verify.db
+
+# View all members
+SELECT * FROM members;
+
+# View verifications
+SELECT member_id, status, similarity_score, verification_date 
+FROM verifications 
+ORDER BY verification_date DESC;
+
+# Join member and verification data
+SELECT m.member_id, m.profile_url, v.status, v.similarity_score
+FROM members m
+JOIN verifications v ON m.member_id = v.member_id
+WHERE v.status = 'Verified';
+
+# Count verifications by status
+SELECT status, COUNT(*) as count
+FROM verifications
+GROUP BY status;</code></pre>
+            </div>
+            
+            <div class="important">
+                <strong>⚠️ Important:</strong> All uploaded documents are stored in the <code>uploads/</code> directory. 
+                Regular backups are recommended for production use.
+            </div>
+            
+            <div class="section">
+                <h2>🔧 Technical Stack</h2>
+                <ul>
+                    <li><strong>Backend:</strong> Flask (Python)</li>
+                    <li><strong>Database:</strong> SQLite + SQLAlchemy ORM</li>
+                    <li><strong>AI/ML:</strong> Google Gemini (via LangChain)</li>
+                    <li><strong>OCR:</strong> Tesseract + PyMuPDF</li>
+                    <li><strong>Web Scraping:</strong> BeautifulSoup + Requests</li>
+                    <li><strong>Text Matching:</strong> RapidFuzz</li>
+                    <li><strong>Authentication:</strong> Flask-Login + Bcrypt</li>
+                </ul>
+            </div>
+            
+            <div class="section">
+                <h2>📈 Best Practices</h2>
+                <ul>
+                    <li>Upload high-quality PDF scans for better OCR accuracy</li>
+                    <li>Ensure profile URLs are accessible and contain the required information</li>
+                    <li>Regularly export verification history for backup</li>
+                    <li>Use consistent naming conventions for applicants</li>
+                    <li>Verify critical mismatches manually before final approval</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-links">
+                <a href="#privacy">Privacy Policy</a>
+                <a href="#terms">Terms of Service</a>
+                <a href="#support">Support</a>
+                <a href="#docs">Documentation</a>
+            </div>
+            <div class="copyright">
+                © 2025 LoanVerify Systems Inc. All rights reserved. | Version 1.0.0
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Generate stars
+        const starsContainer = document.getElementById('stars');
+        for (let i = 0; i < 150; i++) {
+            const star = document.createElement('div');
+            star.className = 'star';
+            star.style.width = Math.random() * 3 + 'px';
+            star.style.height = star.style.width;
+            star.style.left = Math.random() * 100 + '%';
+            star.style.top = Math.random() * 100 + '%';
+            star.style.animationDelay = Math.random() * 3 + 's';
+            starsContainer.appendChild(star);
+        }
+
+        // Hamburger menu
+        const hamburger = document.getElementById('hamburger');
+        const navLinks = document.getElementById('navLinks');
+
+        hamburger.addEventListener('click', () => {
+            hamburger.classList.toggle('active');
+            navLinks.classList.toggle('active');
+        });
+
+        document.addEventListener('click', (e) => {
+            if (!hamburger.contains(e.target) && !navLinks.contains(e.target)) {
+                hamburger.classList.remove('active');
+                navLinks.classList.remove('active');
+            }
+        });
+    </script>
+</body>
+</html>
